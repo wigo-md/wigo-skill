@@ -4,7 +4,7 @@ description: Work in a WIGO ERP through its own MCP connector — products, pric
 license: MIT
 metadata:
   publisher: WIGO
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # WIGO ERP

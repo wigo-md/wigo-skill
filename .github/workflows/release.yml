@@ -14,4 +14,8 @@ jobs:
       - run: sh scripts/build.sh
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/wigo-erp.md dist/wigo-erp.zip --title "$GITHUB_REF_NAME" --notes "The skill wigo-erp: wigo-erp.md, the skill in one file, to upload to Claude; wigo-erp.zip for ChatGPT."
+        # a block scalar: the notes hold a colon, which a plain YAML value may not
+        run: >-
+          gh release create "$GITHUB_REF_NAME" dist/wigo-erp.md dist/wigo-erp.zip
+          --title "$GITHUB_REF_NAME"
+          --notes "The skill wigo-erp: wigo-erp.md is the skill in one file, to upload to Claude; wigo-erp.zip is for ChatGPT."
