@@ -1,0 +1,17 @@
+# A tag v* builds the skill (wigo-erp.md, one file, and wigo-erp.zip) and attaches both to the tag's release, for
+# the people who upload it to Claude or ChatGPT (README, "Install the skill").
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/build.sh
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/wigo-erp.md dist/wigo-erp.zip --title "$GITHUB_REF_NAME" --notes "The skill wigo-erp: wigo-erp.md, the skill in one file, to upload to Claude; wigo-erp.zip for ChatGPT."

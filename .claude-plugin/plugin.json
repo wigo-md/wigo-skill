@@ -1,0 +1,13 @@
+{
+  "name": "wigo-erp",
+  "version": "1.1.0",
+  "description": "Work in your WIGO ERP (products, orders, customers, CRM, websites, warehouse, reports…) through its own MCP connector, one or several ERPs at once.",
+  "author": {
+    "name": "WIGO",
+    "url": "https://github.com/wigo-md"
+  },
+  "homepage": "https://github.com/wigo-md/wigo-skill",
+  "repository": "https://github.com/wigo-md/wigo-skill",
+  "license": "MIT",
+  "keywords": ["erp", "mcp", "wigo"]
+}
