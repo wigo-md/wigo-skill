@@ -127,10 +127,12 @@ ends by itself after 90 days, and when your password changes or your sessions ar
 
 ## For maintainers
 
-`scripts/build.sh` builds `dist/wigo.md` (the skill in one file: `SKILL.md` with its references as annexes)
-and `dist/wigo.zip` (the folder `wigo/` at the top of the archive). A tag `v*` builds both and attaches
-them to the tag's release (`.github/workflows/release.yml`). The skill itself: `skills/wigo/SKILL.md` and
-`skills/wigo/references/`.
+`scripts/build.sh` builds `dist/wigo.md` (the skill in one file: `SKILL.md` with its references as annexes),
+`dist/wigo.zip` (the folder `wigo/` at the top of the archive) and `dist/wigo-openai-plugin.zip` (the plugin for
+OpenAI's directory: `openai/plugin.json` as `plugin.json` at its root, `skills/wigo/`, `assets/icon.png`). It
+first checks that `.claude-plugin/plugin.json`, `openai/plugin.json` and the skill's front matter carry the same
+version. A tag `v*` builds the three and attaches them to the tag's release (`.github/workflows/release.yml`). The
+skill itself: `skills/wigo/SKILL.md` and `skills/wigo/references/`. Claude's plugin: `.claude-plugin/`.
 
 ## License
 

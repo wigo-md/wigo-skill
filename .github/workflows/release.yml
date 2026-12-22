@@ -1,5 +1,6 @@
-# A tag v* builds the skill (wigo.md, one file, and wigo.zip) and attaches both to the tag's release, for
-# the people who upload it to Claude or ChatGPT (README, "Install the skill").
+# A tag v* builds the skill (wigo.md, one file, and wigo.zip) and the plugin for OpenAI's directory
+# (wigo-openai-plugin.zip), and attaches the three to the tag's release, for the people who upload the skill to
+# Claude or ChatGPT (README, "Install the skill") and for the plugin's submission to OpenAI.
 name: release
 on:
   push:
@@ -16,6 +17,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         # a block scalar: the notes hold a colon, which a plain YAML value may not
         run: >-
-          gh release create "$GITHUB_REF_NAME" dist/wigo.md dist/wigo.zip
+          gh release create "$GITHUB_REF_NAME" dist/wigo.md dist/wigo.zip dist/wigo-openai-plugin.zip
           --title "$GITHUB_REF_NAME"
-          --notes "The skill wigo: wigo.md is the skill in one file, to upload to Claude; wigo.zip is for ChatGPT."
+          --notes "The skill wigo: wigo.md is the skill in one file, to upload to Claude; wigo.zip is for ChatGPT; wigo-openai-plugin.zip is the plugin for OpenAI's directory."

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wigo",
+  "version": "1.3.0",
+  "description": "Work in WIGO (products, orders, customers, CRM, websites, warehouse, reports…) through its own MCP connector, one or several ERPs at once.",
+  "author": {
+    "name": "WIGO",
+    "url": "https://www.wigo.md/ro"
+  },
+  "homepage": "https://github.com/wigo-md/wigo-skill",
+  "repository": "https://github.com/wigo-md/wigo-skill",
+  "license": "MIT",
+  "keywords": ["erp", "mcp", "wigo"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WIGO",
+        "shortDescription": "Work in WIGO from the chat",
+        "longDescription": "WIGO is an ERP for businesses: products, prices and stock, sales orders and customers, CRM, websites, warehouse, purchases, point of sale, HoReCa, booking and reports. This plugin teaches ChatGPT to work well in a business's own WIGO, through that WIGO's own MCP connector.\n\nWhat it helps with: answering questions about sales, orders, products, stock and customers; making the changes the person asks for (prices, products, orders, pages), after saying what will change; explaining how something is done in WIGO, from its knowledge base and the business's own articles; keeping several WIGO dashboards apart when more than one is connected.\n\nWho it is for: people who use WIGO in their business and want to ask about it or work in it from ChatGPT.\n\nHow it works and its limits: the plugin holds only instructions (a skill); it runs no code and sends nothing by itself. The person first connects their own WIGO (its dashboard's address followed by /mcp) and signs in on WIGO's own page, never in the chat. ChatGPT then acts with that person's rights and role, and WIGO records every call. It can never sign in for the person, change passwords or two-step sign-in, manage users and rights, see secret values, turn modules on or off, move money (refunds, captures, voids) or manage the AI connections. Without a connected WIGO it only explains how to connect one.",
+        "developerName": "WIGO",
+        "category": "Productivity",
+        "websiteURL": "https://www.wigo.md/ro",
+        "supportURL": "https://www.wigo.md/ro/contacte",
+        "privacyPolicyURL": "https://www.wigo.md/ro/politica-de-confidentialitate",
+        "termsOfServiceURL": "https://www.wigo.md/ro/termeni-si-conditii",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
