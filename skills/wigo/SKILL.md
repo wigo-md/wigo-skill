@@ -1,21 +1,21 @@
 ---
-name: wigo-erp
-description: Work in a WIGO ERP through its own MCP connector — products, prices and stock, sales orders and customers, CRM, websites (CMS pages), warehouse, purchases, POS, HoReCa, booking, reports and settings — as the person who connected it, within their role, and answer how things are done in it from the ERP's own knowledge base. Use when the person asks about their business data, wants something changed in their ERP, asks how something is done in their ERP or business, or wants a procedure written down; when tools such as whoami, search_products, list_orders, get_sales, erp_catalog, erp_read, erp_write, kb_search or kb_read are available; when several WIGO ERPs are connected at once; or when they ask how to connect their ERP to an AI app.
+name: wigo
+description: Work in WIGO through its own MCP connector — products, prices and stock, sales orders and customers, CRM, websites (CMS pages), warehouse, purchases, POS, HoReCa, booking, reports and settings — as the person who connected it, within their role, and answer how things are done in it from the ERP's own knowledge base. Use when the person asks about their business data, wants something changed in their ERP, asks how something is done in their ERP or business, or wants a procedure written down; when tools such as whoami, search_products, list_orders, get_sales, erp_catalog, erp_read, erp_write, kb_search or kb_read are available; when several WIGO dashboards are connected at once; or when they ask how to connect their ERP to an AI app.
 license: MIT
 metadata:
   publisher: WIGO
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
-# WIGO ERP
+# WIGO
 
-Each WIGO ERP has its own connector, at its dashboard's address followed by `/mcp` (for example
+Each business's WIGO has its own connector, at its dashboard's address followed by `/mcp` (for example
 `https://dash.example.com/mcp`). Through it you act as the person who connected it: every call runs with their
 name and within their role's rights, exactly as if they clicked in the dashboard, and the ERP records it.
 
 ## Start
 
-1. **No WIGO ERP tools available**: the person has not connected an ERP yet. Help them with
+1. **No WIGO tools available**: the person has not connected an ERP yet. Help them with
    [references/connecting.md](references/connecting.md). Never ask for their password or a code: they sign in on
    their ERP's own page, never in the chat.
 2. **Unsure who you are or what you may do**: call `whoami` (the user and role, the ERP's address, whether changes

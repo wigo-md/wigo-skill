@@ -1,4 +1,4 @@
-# Connecting a WIGO ERP to an AI app
+# Connecting WIGO to an AI app
 
 Use this to guide the person; never ask for their password or a code in the chat. They sign in on their own ERP's
 page, which the AI app opens for them.

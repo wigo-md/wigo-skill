@@ -1,8 +1,8 @@
-# WIGO ERP pentru aplicațiile AI
+# WIGO pentru aplicațiile AI
 
 [English](README.md) · [Русский](README.ru.md)
 
-Întreabă-l pe Claude sau pe ChatGPT despre afacerea ta și lasă-l să lucreze în **ERP-ul WIGO**: produse, prețuri
+Întreabă-l pe Claude sau pe ChatGPT despre afacerea ta și lasă-l să lucreze în **WIGO**: produse, prețuri
 și stocuri, comenzi și clienți, CRM, paginile site-urilor, depozit, achiziții, rapoarte. AI-ul lucrează **ca tine**:
 în numele tău, numai cu drepturile rolului tău, iar ERP-ul înregistrează ce face. Poți conecta **mai multe ERP-uri**
 deodată.
@@ -11,7 +11,7 @@ Două părți, ambele gratuite:
 
 1. **Conexiunea** (obligatorie): conectorul propriu al ERP-ului tău, adăugat în aplicația AI. ERP-ul te
    autentifică pe pagina lui; parola ta nu ajunge niciodată la aplicația AI.
-2. **Skill-ul** (recomandat): instrucțiuni care îl învață pe AI să lucreze bine într-un ERP WIGO: ce unealtă să
+2. **Skill-ul** (recomandat): instrucțiuni care îl învață pe AI să lucreze bine în WIGO: ce unealtă să
    folosească, cum să schimbe datele în siguranță, cum să țină separat mai multe ERP-uri.
 
 ## De ce ai nevoie
@@ -81,20 +81,20 @@ lui și se deconectează separat. AI-ul îți spune din ce ERP vine fiecare răs
 
 ## 2. Instalează skill-ul
 
-Descarcă din [Releases](../../releases) **wigo-erp.md** (skill-ul într-un singur fișier) sau, pentru ChatGPT,
-**wigo-erp.zip**, apoi:
+Descarcă din [Releases](../../releases) **wigo.md** (skill-ul într-un singur fișier) sau, pentru ChatGPT,
+**wigo.zip**, apoi:
 
 - **Claude** (claude.ai, Claude Desktop): pornește **Settings → Capabilities → Code execution and file creation**
   (**Create and edit files** în aspectul nou; skill-urile au nevoie de el), deschide **Plugins** din bara laterală
-  (sau **claude.ai/plugins**), apasă **Add**, apoi **Upload plugin** (sau **Upload skill**) și alege `wigo-erp.md`.
+  (sau **claude.ai/plugins**), apasă **Add**, apoi **Upload plugin** (sau **Upload skill**) și alege `wigo.md`.
   În aspectul vechi: **Customize → Skills → + → + Create skill → Upload a skill**. Pe Team și Enterprise, un owner
   permite întâi execuția de cod și Skills (**Organization settings → Plugins & skills**, fila **Policy**).
 - **ChatGPT** (Business, Enterprise, Healthcare, Edu): **Plugins** din bara laterală → fila **Skills** → **Add** →
-  **Upload from your computer**, `wigo-erp.zip`.
+  **Upload from your computer**, `wigo.zip`.
 - **Claude Code**:
   ```
   /plugin marketplace add wigo-md/wigo-skill
-  /plugin install wigo-erp@wigo
+  /plugin install wigo@wigo
   ```
 - **Alți agenți AI** care citesc skill-uri `SKILL.md` (Codex, Cursor, Gemini CLI, GitHub Copilot…):
   ```

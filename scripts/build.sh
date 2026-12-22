@@ -1,8 +1,8 @@
 #!/bin/sh
 # build.sh: builds the skill as people upload it, in dist/:
-#   wigo-erp.md   the skill in one file: SKILL.md (its front matter names it) with its references as annexes;
+#   wigo.md   the skill in one file: SKILL.md (its front matter names it) with its references as annexes;
 #                 Claude (claude.ai, Claude Desktop) takes a single .md
-#   wigo-erp.zip  the folder wigo-erp/ (SKILL.md and references/) at the top of the archive, for ChatGPT
+#   wigo.zip  the folder wigo/ (SKILL.md and references/) at the top of the archive, for ChatGPT
 # Changes nothing else.
 # usage: scripts/build.sh          build both
 #        scripts/build.sh help     this text; changes nothing
@@ -14,11 +14,11 @@ case "${1:-}" in
 esac
 command -v zip >/dev/null 2>&1 || { echo "zip is not installed" >&2; exit 1; }
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SKILL="$ROOT/skills/wigo-erp"
+SKILL="$ROOT/skills/wigo"
 mkdir -p "$ROOT/dist"
 
 # one file: the skill, its links to the references pointing at the annexes, then each reference under its own title
-md="$ROOT/dist/wigo-erp.md"
+md="$ROOT/dist/wigo.md"
 sed -e 's#\[references/tools\.md\](references/tools\.md)#annex A (tools, below)#g' \
     -e 's#\[references/recipes\.md\](references/recipes\.md)#annex B (recipes, below)#g' \
     -e 's#\[references/connecting\.md\](references/connecting\.md)#annex C (connecting, below)#g' \
@@ -32,10 +32,10 @@ for pair in A:tools B:recipes C:connecting; do
   sed '1d' "$ref" >> "$md"
 done
 if grep -q 'references/' "$md"; then echo "a link to references/ is left in $md" >&2; exit 1; fi
-echo "built: dist/wigo-erp.md ($(wc -c < "$md") bytes)"
+echo "built: dist/wigo.md ($(wc -c < "$md") bytes)"
 
-rm -f "$ROOT/dist/wigo-erp.zip"
+rm -f "$ROOT/dist/wigo.zip"
 cd "$SKILL/.."
-zip -q -r -X "$ROOT/dist/wigo-erp.zip" wigo-erp -x '*/.DS_Store'
-echo "built: dist/wigo-erp.zip"
-unzip -l "$ROOT/dist/wigo-erp.zip"
+zip -q -r -X "$ROOT/dist/wigo.zip" wigo -x '*/.DS_Store'
+echo "built: dist/wigo.zip"
+unzip -l "$ROOT/dist/wigo.zip"

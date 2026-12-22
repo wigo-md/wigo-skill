@@ -1,4 +1,4 @@
-# The tools of a WIGO ERP connector
+# The tools of a WIGO connector
 
 Every ERP connector offers the same tools. A tool appears only when its area's module is on in that ERP and the
 person's role may see it; `erp_write` only when the connection allows changes; `kb_save` only when the connection

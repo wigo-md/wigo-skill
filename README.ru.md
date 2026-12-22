@@ -1,8 +1,8 @@
-# WIGO ERP для ИИ-приложений
+# WIGO для ИИ-приложений
 
 [English](README.md) · [Română](README.ro.md)
 
-Спрашивайте Claude или ChatGPT о своём бизнесе и поручайте им работу в **WIGO ERP**: товары, цены и остатки,
+Спрашивайте Claude или ChatGPT о своём бизнесе и поручайте им работу в **WIGO**: товары, цены и остатки,
 заказы и клиенты, CRM, страницы ваших сайтов, склад, закупки, отчёты. ИИ работает **как вы**: от вашего имени,
 только в пределах прав вашей роли, а ERP записывает всё, что он делает. Можно подключить **несколько ERP** сразу.
 
@@ -10,7 +10,7 @@
 
 1. **Подключение** (обязательно): собственный коннектор вашей ERP, добавленный в ИИ-приложение. ERP проверяет вход
    на своей странице; ваш пароль никогда не попадает в ИИ-приложение.
-2. **Навык (skill)** (рекомендуется): инструкции, которые учат ИИ хорошо работать в WIGO ERP: какой инструмент
+2. **Навык (skill)** (рекомендуется): инструкции, которые учат ИИ хорошо работать в WIGO: какой инструмент
    выбрать, как безопасно менять данные, как не смешивать несколько ERP.
 
 ## Что нужно
@@ -84,21 +84,21 @@ claude mcp add --scope user --transport http erp-example https://dash.example.co
 
 ## 2. Установите навык
 
-Скачайте из [Releases](../../releases) этого репозитория **wigo-erp.md** (навык одним файлом) или, для
-ChatGPT, **wigo-erp.zip**, затем:
+Скачайте из [Releases](../../releases) этого репозитория **wigo.md** (навык одним файлом) или, для
+ChatGPT, **wigo.zip**, затем:
 
 - **Claude** (claude.ai, Claude Desktop): включите **Settings → Capabilities → Code execution and file creation**
   (**Create and edit files** в обновлённом интерфейсе; навыкам это нужно), откройте **Plugins** на боковой панели
   (или **claude.ai/plugins**), нажмите **Add**, затем **Upload plugin** (или **Upload skill**) и выберите
-  `wigo-erp.md`. В прежнем интерфейсе: **Customize → Skills → + → + Create skill → Upload a skill**. В Team и
+  `wigo.md`. В прежнем интерфейсе: **Customize → Skills → + → + Create skill → Upload a skill**. В Team и
   Enterprise владелец сначала разрешает выполнение кода и Skills (**Organization settings → Plugins & skills**,
   вкладка **Policy**).
 - **ChatGPT** (Business, Enterprise, Healthcare, Edu): **Plugins** на боковой панели → вкладка **Skills** → **Add** →
-  **Upload from your computer**, `wigo-erp.zip`.
+  **Upload from your computer**, `wigo.zip`.
 - **Claude Code**:
   ```
   /plugin marketplace add wigo-md/wigo-skill
-  /plugin install wigo-erp@wigo
+  /plugin install wigo@wigo
   ```
 - **Другие ИИ-агенты**, которые читают навыки `SKILL.md` (Codex, Cursor, Gemini CLI, GitHub Copilot…):
   ```

@@ -1,8 +1,8 @@
-# WIGO ERP for AI apps
+# WIGO for AI apps
 
 [Română](README.ro.md) · [Русский](README.ru.md)
 
-Ask Claude or ChatGPT about your business and let it work in your **WIGO ERP**: products, prices and stock, orders
+Ask Claude or ChatGPT about your business and let it work in **WIGO**: products, prices and stock, orders
 and customers, CRM, your websites' pages, warehouse, purchases, reports. The AI works **as you**: with your name,
 only within your role's rights, and the ERP records what it does. You can connect **several ERPs** at once.
 
@@ -10,7 +10,7 @@ Two parts, both free:
 
 1. **The connection** (required): your ERP's own connector, added to your AI app. Your ERP signs you in on its own
    page; your password never goes to the AI app.
-2. **The skill** (recommended): instructions that teach the AI how to work well in a WIGO ERP: which tool to use,
+2. **The skill** (recommended): instructions that teach the AI how to work well in WIGO: which tool to use,
    how to change data safely, how to keep several ERPs apart.
 
 ## What you need
@@ -78,20 +78,20 @@ AI tells you which ERP each answer comes from, and never mixes them unless you a
 
 ## 2. Install the skill
 
-Download **wigo-erp.md** (the skill in one file) from this repository's [Releases](../../releases), or
-**wigo-erp.zip** for ChatGPT, then:
+Download **wigo.md** (the skill in one file) from this repository's [Releases](../../releases), or
+**wigo.zip** for ChatGPT, then:
 
 - **Claude** (claude.ai, Claude Desktop): turn on **Settings → Capabilities → Code execution and file creation**
   (**Create and edit files** in the updated layout; skills need it), open **Plugins** in the sidebar (or
-  **claude.ai/plugins**), click **Add**, then **Upload plugin** (or **Upload skill**), and choose `wigo-erp.md`. In
+  **claude.ai/plugins**), click **Add**, then **Upload plugin** (or **Upload skill**), and choose `wigo.md`. In
   the older layout: **Customize → Skills → + → + Create skill → Upload a skill**. On Team and Enterprise an owner
   first allows code execution and Skills (**Organization settings → Plugins & skills**, tab **Policy**).
 - **ChatGPT** (Business, Enterprise, Healthcare, Edu): **Plugins** in the sidebar → the **Skills** tab → **Add** →
-  **Upload from your computer**, `wigo-erp.zip`.
+  **Upload from your computer**, `wigo.zip`.
 - **Claude Code**:
   ```
   /plugin marketplace add wigo-md/wigo-skill
-  /plugin install wigo-erp@wigo
+  /plugin install wigo@wigo
   ```
 - **Other AI agents** that read `SKILL.md` skills (Codex, Cursor, Gemini CLI, GitHub Copilot…):
   ```
@@ -125,10 +125,10 @@ ends by itself after 90 days, and when your password changes or your sessions ar
 
 ## For maintainers
 
-`scripts/build.sh` builds `dist/wigo-erp.md` (the skill in one file: `SKILL.md` with its references as annexes)
-and `dist/wigo-erp.zip` (the folder `wigo-erp/` at the top of the archive). A tag `v*` builds both and attaches
-them to the tag's release (`.github/workflows/release.yml`). The skill itself: `skills/wigo-erp/SKILL.md` and
-`skills/wigo-erp/references/`.
+`scripts/build.sh` builds `dist/wigo.md` (the skill in one file: `SKILL.md` with its references as annexes)
+and `dist/wigo.zip` (the folder `wigo/` at the top of the archive). A tag `v*` builds both and attaches
+them to the tag's release (`.github/workflows/release.yml`). The skill itself: `skills/wigo/SKILL.md` and
+`skills/wigo/references/`.
 
 ## License
 
