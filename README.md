@@ -122,6 +122,8 @@ ends by itself after 90 days, and when your password changes or your sessions ar
 - Type your password only on your ERP's own page, never in the chat.
 - The AI acts with your rights: leave **Also make changes on your behalf** unticked when you only want answers.
 - Your ERP keeps a record of every call an AI app makes.
+- The plugin itself runs, sends and fetches nothing: it holds only instructions (the skill), with no code, no MCP
+  server and no hooks. The AI app reaches your ERP only through the connector you add in step 1.
 
 ## For maintainers
 

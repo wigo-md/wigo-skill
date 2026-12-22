@@ -126,6 +126,8 @@ articol blocat, ori să șteargă un articol. Pe acestea le faci tu, în dashboa
 - Parola o scrii doar pe pagina ERP-ului tău, niciodată în conversație.
 - AI-ul lucrează cu drepturile tale: lasă nebifat **Să facă și modificări în numele tău** când vrei doar răspunsuri.
 - ERP-ul păstrează evidența fiecărei acțiuni făcute de o aplicație AI.
+- Pluginul în sine nu rulează, nu trimite și nu descarcă nimic: are doar instrucțiuni (skill-ul), fără cod, fără
+  server MCP și fără hook-uri. Aplicația AI ajunge la ERP-ul tău doar prin conectorul pe care îl adaugi la pasul 1.
 
 ## Licență
 
