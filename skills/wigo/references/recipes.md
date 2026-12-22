@@ -56,6 +56,16 @@ Each recipe names the tools in order. API paths differ between areas and version
 4. Tell the person: product, price list, old → new price. Wait for their yes.
 5. `erp_write` with the body `erp_describe` gave; then `get_product` again and confirm.
 
+The old price (shown crossed out in the shop, never charged):
+
+- Goods: `get_product` gave an `old_price` → send it again in the update, as `compare_at_price`: an update without it takes the
+  old price off. To end a reduction, leave it out (or send 0) and set `unit_price` back to the full price.
+- To put a product on sale: `unit_price` = the new price, `compare_at_price` = the price before. It must be above
+  `unit_price`, otherwise the ERP refuses (`compare_at_price_too_low`).
+- A service (`type` is `service`) has it in `service.compare_at_price` instead. An update without the `service` block
+  keeps it; one with the block replaces the whole block, so send all of its fields. None is `null`, not 0. A price
+  raised to or above it is refused until it is changed or taken off.
+
 ## Today's orders, one order's details
 
 1. `list_orders` with `days: 1` (or more), newest first; `get_order` for one.
