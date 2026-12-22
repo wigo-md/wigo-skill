@@ -5,29 +5,41 @@
 #   wigo.zip                the folder wigo/ (SKILL.md and references/) at the top of the archive, for ChatGPT
 #   wigo-openai-plugin.zip  the plugin for OpenAI's directory (ChatGPT): openai/plugin.json as plugin.json at the
 #                           root, skills/wigo/, assets/icon.png and LICENSE
-# It first checks that the three manifests carry the same version. Changes nothing else.
+# It first checks that the three manifests carry the same version and that plugins/wigo/, the folder submitted to
+# Claude's plugin directory, holds only the files that directory accepts. Changes nothing else.
 # usage: scripts/build.sh          build all three
 #        scripts/build.sh help     this text; changes nothing
 set -eu
 case "${1:-}" in
-  help|-h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  help|-h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
   "") ;;
   *) echo "unknown argument: $1 (scripts/build.sh help)" >&2; exit 2 ;;
 esac
 command -v zip >/dev/null 2>&1 || { echo "zip is not installed" >&2; exit 1; }
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SKILL="$ROOT/skills/wigo"
+PLUGIN="$ROOT/plugins/wigo"
+SKILL="$PLUGIN/skills/wigo"
 
 # one version everywhere: Claude's manifest, OpenAI's manifest and the skill's front matter
-v_claude=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' "$ROOT/.claude-plugin/plugin.json")
+v_claude=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' "$PLUGIN/.claude-plugin/plugin.json")
 v_openai=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' "$ROOT/openai/plugin.json")
 v_skill=$(sed -n 's/^  version: "\(.*\)"$/\1/p' "$SKILL/SKILL.md")
 if [ -z "$v_claude" ] || [ "$v_claude" != "$v_openai" ] || [ "$v_claude" != "$v_skill" ]; then
-  echo "the versions differ: .claude-plugin/plugin.json '$v_claude', openai/plugin.json '$v_openai'," \
-       "skills/wigo/SKILL.md '$v_skill'" >&2
+  echo "the versions differ: plugins/wigo/.claude-plugin/plugin.json '$v_claude', openai/plugin.json '$v_openai'," \
+       "plugins/wigo/skills/wigo/SKILL.md '$v_skill'" >&2
   exit 1
 fi
 echo "version: $v_claude"
+
+# Claude's plugin directory refuses scripts, programs and other restricted files from an organization that isn't
+# Verified, so the folder submitted to it holds only the manifest, the icon, the skill's .md files, a README and the
+# LICENSE; build tools such as this script stay outside it.
+other=$(cd "$PLUGIN" && find . -type f ! -path './.claude-plugin/plugin.json' ! -path './.claude-plugin/icon.png' \
+  ! -path './README.md' ! -path './LICENSE' ! -path './skills/*.md' ! -name .DS_Store)
+if [ -n "$other" ]; then
+  echo "plugins/wigo/ holds files Claude's plugin directory may refuse; move them out of it:" $other >&2
+  exit 1
+fi
 mkdir -p "$ROOT/dist"
 
 # one file: the skill, its links to the references pointing at the annexes, then each reference under its own title
@@ -58,7 +70,7 @@ rm -rf "$oa" "$ROOT/dist/wigo-openai-plugin.zip"
 mkdir -p "$oa/skills" "$oa/assets"
 cp "$ROOT/openai/plugin.json" "$oa/plugin.json"
 cp -R "$SKILL" "$oa/skills/wigo"
-cp "$ROOT/.claude-plugin/icon.png" "$oa/assets/icon.png"
+cp "$PLUGIN/.claude-plugin/icon.png" "$oa/assets/icon.png"
 cp "$ROOT/LICENSE" "$oa/LICENSE"
 (cd "$oa" && zip -q -r -X "$ROOT/dist/wigo-openai-plugin.zip" . -x '*.DS_Store')
 rm -rf "$oa"

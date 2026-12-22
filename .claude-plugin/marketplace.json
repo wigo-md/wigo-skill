@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "wigo",
-      "source": "./",
+      "source": "./plugins/wigo",
       "description": "Work in WIGO (products, orders, customers, CRM, websites, warehouse, reports…) through its own MCP connector, one or several ERPs at once.",
       "category": "productivity",
       "keywords": ["erp", "mcp", "wigo", "orders", "products", "crm", "cms"]

@@ -4,7 +4,7 @@ description: Work in WIGO through its own MCP connector — products, prices and
 license: MIT
 metadata:
   publisher: WIGO
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # WIGO
