@@ -127,12 +127,18 @@ ends by itself after 90 days, and when your password changes or your sessions ar
 
 ## For maintainers
 
+Claude's plugin is the folder `plugins/wigo/`: its manifest and icon in `.claude-plugin/`, the skill in
+`skills/wigo/` (`SKILL.md` and `references/`), a short `README.md` and the `LICENSE`. That folder is what goes to
+Claude's plugin directory, so it holds nothing else: the directory refuses scripts and other restricted files from
+an organization that isn't Verified. At the root: the marketplace for Claude Code (`.claude-plugin/marketplace.json`),
+OpenAI's manifest (`openai/plugin.json`), `skills.sh.json` (where `npx skills` finds the skill) and the build.
+
 `scripts/build.sh` builds `dist/wigo.md` (the skill in one file: `SKILL.md` with its references as annexes),
 `dist/wigo.zip` (the folder `wigo/` at the top of the archive) and `dist/wigo-openai-plugin.zip` (the plugin for
 OpenAI's directory: `openai/plugin.json` as `plugin.json` at its root, `skills/wigo/`, `assets/icon.png`). It
-first checks that `.claude-plugin/plugin.json`, `openai/plugin.json` and the skill's front matter carry the same
-version. A tag `v*` builds the three and attaches them to the tag's release (`.github/workflows/release.yml`). The
-skill itself: `skills/wigo/SKILL.md` and `skills/wigo/references/`. Claude's plugin: `.claude-plugin/`.
+first checks that `plugins/wigo/.claude-plugin/plugin.json`, `openai/plugin.json` and the skill's front matter
+carry the same version, and that `plugins/wigo/` holds only the files listed above. A tag `v*` builds the three
+and attaches them to the tag's release (`.github/workflows/release.yml`).
 
 ## License
 
