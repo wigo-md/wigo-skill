@@ -20,6 +20,14 @@ How to connect your ERP, in English, Romanian and Russian: https://github.com/wi
 
 On Claude Code older than 2.1.275: `/plugin marketplace add wigo-md/wigo-skill`, then `/plugin install wigo@wigo`.
 
+## Your data
+
+- Claude reads your business's records in WIGO through your ERP's connector, with your rights; they can include
+  your customers' names, phone numbers and e-mails. If you allowed changes, it also writes them there.
+- That data goes only to your own WIGO, through that connector, and to no other service.
+- WIGO keeps what Claude changes as your business's own records, and keeps a record of every call an AI app makes.
+  WIGO's privacy policy: https://www.wigo.md/en/politica-de-confidentialitate
+
 ## Safety
 
 - The plugin runs, sends and fetches nothing: it holds only instructions (the skill), with no code, no MCP server

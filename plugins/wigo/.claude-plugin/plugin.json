@@ -9,6 +9,10 @@
   },
   "homepage": "https://github.com/wigo-md/wigo-skill",
   "repository": "https://github.com/wigo-md/wigo-skill",
+  "documentationUrl": "https://github.com/wigo-md/wigo-skill#readme",
+  "supportUrl": "https://www.wigo.md/en/contacte",
+  "privacyPolicyUrl": "https://www.wigo.md/en/politica-de-confidentialitate",
+  "termsOfServiceUrl": "https://www.wigo.md/en/termeni-si-conditii",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "keywords": ["erp", "mcp", "wigo"]
