@@ -1,7 +1,7 @@
 {
   "name": "wigo",
   "displayName": "WIGO",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Work in WIGO (products, orders, customers, CRM, websites, warehouse, reports…) through its own MCP connector, one or several ERPs at once.",
   "author": {
     "name": "WIGO",

@@ -51,7 +51,9 @@ Each recipe names the tools in order. API paths differ between areas and version
 ## Find a product and change its price
 
 1. `search_products` with words of its name or code; several match → show them and ask which.
-2. `get_product` for its current prices (and currency).
+2. `get_product` for its current prices (and currency). `price` is what is charged now: while a sale lasts, the cut price.
+   The full one is `unit_price`. **Never write `price` into `unit_price`**: the full price would be lost. No `unit_price` in
+   the answer (an older ERP): read it with the product's find operation (`erp_read`).
 3. `erp_catalog` with `area: product` (or `search: product update`), then `erp_describe` on the update operation.
 4. Tell the person: product, price list, old → new price. Wait for their yes.
 5. `erp_write` with the body `erp_describe` gave; then `get_product` again and confirm.
@@ -60,11 +62,44 @@ The old price (shown crossed out in the shop, never charged):
 
 - Goods: `get_product` gave an `old_price` → send it again in the update, as `compare_at_price`: an update without it takes the
   old price off. To end a reduction, leave it out (or send 0) and set `unit_price` back to the full price.
-- To put a product on sale: `unit_price` = the new price, `compare_at_price` = the price before. It must be above
+- By hand, with no dates (for a reduction with dates, the next recipe): `unit_price` = the new price, `compare_at_price` =
+  the price before. It must be above
   `unit_price`, otherwise the ERP refuses (`compare_at_price_too_low`).
 - A service (`type` is `service`) has it in `service.compare_at_price` instead. An update without the `service` block
   keeps it; one with the block replaces the whole block, so send all of its fields. None is `null`, not 0. A price
   raised to or above it is refused until it is changed or taken off.
+
+## Put a product on sale for a period
+
+1. `get_product`: its `unit_price` (the full price) and the `sale` it may already have.
+2. `erp_describe` on the product's update operation. No `sale_price` in it: an older ERP, use the old price (above).
+3. Ask for what is missing (the cut price, from when, until when) and show the person: product, full price → cut price,
+   the dates. Wait for their yes.
+4. `erp_write` the update: `unit_price` stays the full price; `sale_price` = the cut one, `sale_starts_at` and
+   `sale_ends_at` = the dates (with the time and time zone). A date left out: no limit on that side. The ERP starts and
+   ends the sale by itself, for services too.
+5. To change a sale, send all three fields again. To end it now, send `sale_price` 0. An update without `sale_price`
+   keeps the sale, unless the new `unit_price` is no longer above it: then the sale is dropped.
+6. Refusals: `sale_price_too_high` (not below the full price), `sale_period_invalid` (it ends before it starts).
+
+## A "2+1" promotion (buy X, get Y)
+
+1. `erp_catalog` with `search: promotion`, then `erp_describe` on its create operation. No `buy_quantity` in it: this ERP
+   does not have such promotions yet; say so.
+2. Settle with the person: how many are bought and how many are given (2+1: `buy_quantity` 2, `get_quantity` 1), free or
+   cheaper (`get_discount_percent`, 100 = free), the dates, and which products or categories. Tell them how it counts:
+   - the cheapest items are the free ones, of different products of the promotion too; 6 items → 2 free;
+   - a product's own sale counts first;
+   - a promo code does not apply to the lines the promotion discounts, only to the rest of the cart;
+   - it works in the online shop and the customers' portal, not on orders made in the dashboard.
+3. After their yes, `erp_write` the create with `discount_type` 3, then set its products or categories with their own
+   operations. Those **replace the whole list**: when adding to a promotion, read its list first and send all of it.
+4. Changing a promotion: read it and send its fields again, the quantities included.
+
+## A promo code for a period
+
+`starts_at` and `ends_at` on the promo code's create and update operations: `null` = no limit on that side, left out of an
+update = unchanged. Before or after its period the code is refused in the cart.
 
 ## Today's orders, one order's details
 
